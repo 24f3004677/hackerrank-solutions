@@ -1,5 +1,6 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
+        # solution 1
         # officer=0
         # minister=list()
         # while officer!=len(nums):
@@ -7,9 +8,11 @@ class Solution:
         #         minister.append(nums[officer])
         #     officer+=1
         # nums[:]=minister
+        # solution 2
         # nums[:]=sorted(set(nums))
         # return len(nums)
         # Edge case: if the array is empty
+        # solution 3
         if not nums:
             return 0
         
