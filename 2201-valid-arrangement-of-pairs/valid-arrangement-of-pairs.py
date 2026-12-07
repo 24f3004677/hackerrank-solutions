@@ -1,3 +1,5 @@
+from collections import defaultdict, deque
+
 class Solution:
     def validArrangement(self, pairs):
         graph  = defaultdict(list)
@@ -15,18 +17,14 @@ class Solution:
                 start = node
                 break
 
-        ptr  = defaultdict(int)   # ptr[node] = next unused edge index
-        path = []
+        path  = deque()
         stack = [start]
-
         while stack:
             node = stack[-1]
-            if ptr[node] < len(graph[node]):
-                nxt = graph[node][ptr[node]]
-                ptr[node] += 1
-                stack.append(nxt)
+            if graph[node]:
+                stack.append(graph[node].pop())
             else:
-                path.append(stack.pop())
+                path.appendleft(stack.pop())
 
-        path.reverse()
+        path = list(path)
         return [[path[i], path[i + 1]] for i in range(len(path) - 1)]
