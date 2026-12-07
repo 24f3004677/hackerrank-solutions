@@ -1,10 +1,5 @@
-import sys
-from collections import defaultdict
-
 class Solution:
     def validArrangement(self, pairs):
-        sys.setrecursionlimit(300000)  # E can be 1e5
-
         graph  = defaultdict(list)
         indeg  = defaultdict(int)
         outdeg = defaultdict(int)
@@ -20,12 +15,18 @@ class Solution:
                 start = node
                 break
 
+        ptr  = defaultdict(int)   # ptr[node] = next unused edge index
         path = []
-        def dfs(node):
-            while graph[node]:
-                dfs(graph[node].pop())
-            path.append(node)          # append on the way out
+        stack = [start]
 
-        dfs(start)
+        while stack:
+            node = stack[-1]
+            if ptr[node] < len(graph[node]):
+                nxt = graph[node][ptr[node]]
+                ptr[node] += 1
+                stack.append(nxt)
+            else:
+                path.append(stack.pop())
+
         path.reverse()
         return [[path[i], path[i + 1]] for i in range(len(path) - 1)]
