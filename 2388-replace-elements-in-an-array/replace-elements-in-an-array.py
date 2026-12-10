@@ -1,10 +1,10 @@
 class Solution:
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
-        pos = {v: i for i, v in enumerate(nums)}
+        match_ = {v: i for i, v in enumerate(nums)}
         for old, new in operations:
-            idx = pos.pop(old)      
+            idx = match_.pop(old)      
             nums[idx] = new         
-            pos[new] = idx          
+            match_[new] = idx          
 
         return nums
 
